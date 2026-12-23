@@ -34,3 +34,24 @@ def test_ae_6_all_products_and_product_detail(home_page, page):
         detail.brand,
     ]:
         expect(field).to_be_visible() 
+
+@pytest.mark.smoke
+def test_ae_7_search_product_by_name(page):
+    products_page = ProductsPage(page).open()
+    products_page.search("Top")
+
+
+    expect(products_page.search_title).to_be_visible()
+    expect(products_page.product_names.first).to_be_visible()
+    expect(products_page.product_name).to_contain_text(["Blue Top"])
+
+def test_ae_8_search_non_existing_product(page):
+    # Arrange
+    products_page = ProductsPage(page).open()
+
+    # Act
+    products_page.search("xyz123notexist")
+
+    # Assert: qidiruv ishladi, lekin natija yo'q
+    expect(products_page.search_title).to_be_visible()
+    expect(products_page.product_cards).to_have_count(0)    
